@@ -2,6 +2,18 @@
 
 This service exposes Rokid Lingzhu's custom-agent SSE protocol and forwards user text to Session Gateway's unified `/api/nl` natural-language endpoint.
 
+## Dependencies
+
+This adapter requires **[fuluk-gateway](https://github.com/springycloveting/fuluk-gateway)** (Session Gateway) as its backend service.
+
+### Architecture
+
+```
+Rokid Lingzhu (若琪灵珠) → lingzhu-adapter → fuluk-gateway (Session Gateway) → AI Sessions
+```
+
+The adapter translates Lingzhu's SSE protocol to Session Gateway's REST API, enabling voice/text control of multiple AI coding sessions.
+
 ## Run
 
 ```bash
@@ -54,16 +66,26 @@ sudo systemctl daemon-reload
 sudo systemctl enable --now lingzhu-adapter
 ```
 
-## Session Gateway
+## Session Gateway Backend
 
-On the home PC, expose Session Gateway on the Tailscale network:
+This adapter requires [fuluk-gateway (Session Gateway)](https://github.com/springycloveting/fuluk-gateway) running as the backend.
+
+On the Session Gateway host, start the service:
 
 ```bash
-cd Session_Gateway
+git clone https://github.com/springycloveting/fuluk-gateway.git
+cd fuluk-gateway
 HOST=0.0.0.0 PORT=8787 SESSION_GATEWAY_TOKEN=your-token npm start
 ```
 
-Restrict access to the Tailscale network with firewall rules if the host also has public interfaces.
+Configure the adapter's `.env` to point to the Session Gateway:
+
+```bash
+SESSION_GATEWAY_URL=http://your-gateway-host:8787
+SESSION_GATEWAY_TOKEN=your-token
+```
+
+**Security Note:** Restrict access to the Session Gateway with firewall rules if the host has public interfaces.
 
 ## Test
 
