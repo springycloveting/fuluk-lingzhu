@@ -28,7 +28,7 @@ export function createServer(options = {}) {
       const url = new URL(req.url ?? "/", `http://${getValidatedHost(req.headers.host)}`);
 
       if (req.method === "GET" && url.pathname === "/health") {
-        sendJson(res, 200, { ok: true, service: "lingzhu-session-gateway-adapter" });
+        sendJson(res, 200, { ok: true, service: "fuluk-lingzhu" });
         return;
       }
 

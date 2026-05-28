@@ -1,4 +1,6 @@
-# Lingzhu Session Gateway Adapter
+# Fuluk Lingzhu
+
+Fuluk Gateway 对接灵珠平台中间件（适配 Rokid 眼镜）
 
 This service exposes Rokid Lingzhu's custom-agent SSE protocol and forwards user text to Session Gateway's unified `/api/nl` natural-language endpoint.
 
@@ -17,7 +19,7 @@ The adapter translates Lingzhu's SSE protocol to Session Gateway's REST API, ena
 ## Run
 
 ```bash
-cd lingzhu-adapter
+cd fuluk-lingzhu
 cp .env.example .env
 ```
 
@@ -57,13 +59,13 @@ An example unit is available at `deploy/lingzhu-adapter.service.example`.
 Typical cloud layout:
 
 ```bash
-sudo mkdir -p /opt/glass-to-ai /etc/lingzhu-adapter
-sudo cp -r lingzhu-adapter /opt/glass-to-ai/
-sudo cp /opt/glass-to-ai/lingzhu-adapter/.env.example /etc/lingzhu-adapter/lingzhu-adapter.env
-sudo editor /etc/lingzhu-adapter/lingzhu-adapter.env
-sudo cp /opt/glass-to-ai/lingzhu-adapter/deploy/lingzhu-adapter.service.example /etc/systemd/system/lingzhu-adapter.service
+sudo mkdir -p /opt/fuluk-lingzhu /etc/fuluk-lingzhu
+sudo cp -r fuluk-lingzhu /opt/fuluk-lingzhu/
+sudo cp /opt/fuluk-lingzhu/.env.example /etc/fuluk-lingzhu/fuluk-lingzhu.env
+sudo editor /etc/fuluk-lingzhu/fuluk-lingzhu.env
+sudo cp /opt/fuluk-lingzhu/deploy/fuluk-lingzhu.service.example /etc/systemd/system/fuluk-lingzhu.service
 sudo systemctl daemon-reload
-sudo systemctl enable --now lingzhu-adapter
+sudo systemctl enable --now fuluk-lingzhu
 ```
 
 ## Session Gateway Backend
